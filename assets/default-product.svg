@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="\�;�jW">
+  <rect width="200" height="200" fill="#e8ddd4"/>
+  <circle cx="100" cy="88" r="36" fill="none" stroke="#c4785a" stroke-width="3"/>
+  <path d="M100 52v72M82 70h36M82 106h36" stroke="#c4785a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M68 130h64" stroke="#8fa88a" stroke-width="4" stroke-linecap="round"/>
+  <text x="100" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#7a6f63">Handmade</text>
+</svg>

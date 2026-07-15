@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理画面 | Chaso Craft Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <div class="header-inner">
+      <a href="./index.html" class="logo">
+        <span class="logo-icon" aria-hidden="true">🧵</span>
+        <span class="logo-text">管理画面</span>
+      </a>
+      <nav class="site-nav">
+        <a href="./index.html" class="nav-link">ショップを見る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-page">
+    <h1 class="page-title">作品・注文の管理</h1>
+    <p class="hint-text">作品の追加・編集と、注文履歴の確認ができます。注文データはSupabaseに保存され、リアルタイムで更新されます。</p>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-tab="products" role="tab" aria-selected="true">作品管理</button>
+      <button type="button" class="admin-tab" data-tab="categories" role="tab" aria-selected="false">カテゴリー</button>
+      <button type="button" class="admin-tab" data-tab="orders" role="tab" aria-selected="false">注文一覧</button>
+      <button type="button" class="admin-tab" data-tab="settings" role="tab" aria-selected="false">ショップ設定</button>
+    </div>
+
+    <section id="tabProducts" class="admin-panel">
+      <div class="admin-toolbar">
+        <h2>登録作品</h2>
+        <button type="button" id="newProductBtn" class="btn btn-primary">新規作品を追加</button>
+      </div>
+      <p class="hint-text admin-panel-hint">
+        <button type="button" id="resetDataBtn" class="btn-text-inline">サンプル作品データに戻す</button>
+      </p>
+      <div class="table-wrap">
+        <table class="admin-table" id="productTable">
+          <thead>
+            <tr>
+              <th>作品</th>
+              <th>カテゴリー</th>
+              <th>価格</th>
+              <th>在庫</th>
+              <th>おすすめ</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tabCategories" class="admin-panel" hidden>
+      <h2>カテゴリー管理</h2>
+      <p class="hint-text">ショップに表示するカテゴリーを追加・削除できます。作品が登録されているカテゴリーは削除できません。</p>
+
+      <form id="categoryForm" class="category-form card">
+        <label>カテゴリー名
+          <input type="text" name="label" id="categoryLabel" required placeholder="例：キャンドル">
+        </label>
+        <label>アイコン（絵文字）
+          <input type="text" name="icon" id="categoryIcon" maxlength="4" placeholder="🕯️">
+        </label>
+        <button type="submit" class="btn btn-primary">カテゴリーを追加</button>
+      </form>
+      <p id="categoryMessage" class="message" role="status"></p>
+
+      <div class="table-wrap">
+        <table class="admin-table" id="categoryTable">
+          <thead>
+            <tr>
+              <th>アイコン</th>
+              <th>カテゴリー名</th>
+              <th>作品数</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="categoryTableBody"></tbody>
+        </table>
+      </div>
+      <p class="hint-text admin-panel-hint">
+        <button type="button" id="resetCategoriesBtn" class="btn-text-inline">カテゴリーを初期状態に戻す</button>
+      </p>
+    </section>
+
+    <section id="tabOrders" class="admin-panel" hidden>
+      <div id="ordersAuth">
+        <h2>注文管理ログイン</h2>
+        <form id="adminLoginForm" class="category-form card">
+          <label>メールアドレス
+            <input type="email" name="email" required autocomplete="username">
+          </label>
+          <label>パスワード
+            <input type="password" name="password" required autocomplete="current-password">
+          </label>
+          <button type="submit" class="btn btn-primary">ログイン</button>
+        </form>
+        <p id="ordersAuthMessage" class="message" role="status"></p>
+      </div>
+      <div id="ordersAdminContent" hidden>
+        <div class="admin-toolbar">
+          <h2>注文履歴</h2>
+          <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-small">ログアウト</button>
+        </div>
+        <p id="ordersMessage" class="message" role="status"></p>
+        <div id="ordersList" class="orders-list"></div>
+        <p id="noOrders" class="empty-message" hidden>まだ注文はありません。</p>
+      </div>
+    </section>
+
+    <section id="tabSettings" class="admin-panel" hidden>
+      <h2>ショップの基本情報</h2>
+      <p class="hint-text">ショップ名・連絡先・送料・トップページのメッセージなどを変更できます。右のプレビューで保存前の見え方を確認できます。</p>
+      <div class="settings-layout">
+      <form id="shopConfigForm" class="settings-form card">
+        <label>ショップ名
+          <input type="text" name="shopName" id="cfgShopName" required>
+        </label>
+        <label>キャッチコピー（ヒーロー・フッター）
+          <input type="text" name="tagline" id="cfgTagline" required>
+        </label>
+        <label>作家名（工房の代表者名）
+          <input type="text" name="makerName" id="cfgMakerName" required>
+        </label>
+        <label>メールアドレス
+          <input type="email" name="email" id="cfgEmail" required>
+        </label>
+        <label>Instagram
+          <input type="text" name="instagram" id="cfgInstagram" placeholder="@your_shop">
+        </label>
+        <label>送料（円）
+          <input type="number" name="shippingFee" id="cfgShippingFee" min="0" step="1" required>
+        </label>
+        <label>送料無料になる金額（円）
+          <input type="number" name="freeShippingFrom" id="cfgFreeShippingFrom" min="0" step="1" required>
+        </label>
+        <label>通貨記号
+          <input type="text" name="currency" id="cfgCurrency" maxlength="3" required>
+        </label>
+
+        <h3 class="settings-section-title">トップページのメッセージ</h3>
+        <p class="hint-text settings-section-hint">ヒーローエリア・おすすめセクション・信頼バナー・フッターに表示される文言を変更できます。</p>
+
+        <label class="full">ヒーローラベル（英字など）
+          <input type="text" name="heroLabel" id="cfgHeroLabel" placeholder="Handmade with Love">
+        </label>
+        <label class="full">ヒーロータイトル
+          <textarea name="heroTitle" id="cfgHeroTitle" rows="2" placeholder="手ざわりのぬくもりを、&#10;あなたの暮らしに。"></textarea>
+          <span class="field-hint">改行するとトップページでも改行されます</span>
+        </label>
+        <label class="full">おすすめセクションの説明文
+          <input type="text" name="featuredSubtitle" id="cfgFeaturedSubtitle">
+        </label>
+
+        <h4 class="settings-subsection-title">信頼バナー（3項目）</h4>
+
+        <label>項目1 見出し
+          <input type="text" name="trust1Title" id="cfgTrust1Title">
+        </label>
+        <label>項目1 説明
+          <textarea name="trust1Text" id="cfgTrust1Text" rows="2"></textarea>
+        </label>
+        <label>項目2 見出し
+          <input type="text" name="trust2Title" id="cfgTrust2Title">
+        </label>
+        <label>項目2 説明
+          <textarea name="trust2Text" id="cfgTrust2Text" rows="2"></textarea>
+        </label>
+        <label>項目3 見出し
+          <input type="text" name="trust3Title" id="cfgTrust3Title">
+        </label>
+        <label class="full">項目3 説明
+          <textarea name="trust3Text" id="cfgTrust3Text" rows="2"></textarea>
+        </label>
+
+        <p id="settingsMessage" class="message" role="status"></p>
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-primary">設定を保存</button>
+          <button type="button" id="resetShopConfigBtn" class="btn btn-outline">初期値に戻す</button>
+        </div>
+      </form>
+
+      <aside class="settings-preview card" aria-label="トップページのプレビュー">
+        <h3 class="settings-preview-title">プレビュー</h3>
+        <p class="hint-text settings-preview-hint">入力内容がリアルタイムで反映されます（保存前の確認用）</p>
+        <div class="site-preview" id="sitePreview">
+          <div class="site-preview-header">
+            <span class="logo-icon" aria-hidden="true">🧵</span>
+            <span id="previewShopName" class="logo-text">Chaso Craft Studio</span>
+          </div>
+
+          <section class="hero site-preview-hero">
+            <div class="hero-content">
+              <p class="hero-label" id="previewHeroLabel">Handmade with Love</p>
+              <h1 class="hero-title" id="previewHeroTitle">手ざわりのぬくもりを、<br>あなたの暮らしに。</h1>
+              <p class="hero-desc" id="previewHeroTagline">ひとつひとつ、心を込めて手作りしました</p>
+              <div class="hero-actions site-preview-actions">
+                <span class="btn btn-primary">作品を見る</span>
+                <span class="btn btn-outline">工房について</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="featured-section site-preview-featured">
+            <h2 class="section-title">おすすめの作品</h2>
+            <p class="section-sub" id="previewFeaturedSubtitle">minne・Creemaで人気のジャンルを参考に、厳選した一点たち</p>
+            <p class="site-preview-placeholder">作品カードは省略しています</p>
+          </section>
+
+          <section class="trust-section site-preview-trust">
+            <div class="trust-grid">
+              <div class="trust-item">
+                <span class="trust-icon">📦</span>
+                <h3 id="previewTrust1Title">丁寧な梱包</h3>
+                <p id="previewTrust1Text">作品を傷つけないよう、一つひとつ丁寧にお包みしてお届けします。</p>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">💌</span>
+                <h3 id="previewTrust2Title">ギフト対応</h3>
+                <p id="previewTrust2Text">メッセージカード・ラッピングのご希望にもお応えします（要備考欄記入）。</p>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">🌿</span>
+                <h3 id="previewTrust3Title">一点もの・少量生産</h3>
+                <p id="previewTrust3Text">大量生産ではなく、手作りならではの温かみを大切にしています。</p>
+              </div>
+            </div>
+          </section>
+
+          <footer class="site-footer site-preview-footer">
+            <p class="footer-logo" id="previewFooterShopName">Chaso Craft Studio</p>
+            <p class="footer-tagline" id="previewFooterTagline">ひとつひとつ、心を込めて手作りしました</p>
+          </footer>
+        </div>
+      </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="productDialog" class="product-dialog">
+    <form id="productForm" method="dialog">
+      <h2 id="dialogTitle">作品を追加</h2>
+      <input type="hidden" name="id" id="formId">
+      <label>作品名
+        <input type="text" name="name" id="formName" required>
+      </label>
+      <label>価格（円）
+        <input type="number" name="price" id="formPrice" min="0" required>
+      </label>
+      <label>カテゴリー
+        <select name="category" id="formCategory" required></select>
+      </label>
+      <label>説明
+        <textarea name="description" id="formDescription" rows="3" required></textarea>
+      </label>
+      <label>詳細（素材・サイズなど）
+        <textarea name="details" id="formDetails" rows="2"></textarea>
+      </label>
+      <label>在庫数
+        <input type="number" name="stock" id="formStock" min="0" required>
+      </label>
+
+      <div class="image-upload-section full">
+        <h3 class="upload-heading">画像</h3>
+        <p class="hint-text">未設定の場合は共通のデフォルト画像が表示されます。</p>
+        <label>一覧用アイコン画像（1枚）
+          <input type="file" id="formIconImage" accept="image/*">
+        </label>
+        <div id="iconImagePreview" class="image-preview"></div>
+        <button type="button" id="clearIconImage" class="btn btn-outline btn-small" hidden>アイコン画像を削除</button>
+      </div>
+
+      <div class="image-upload-section full">
+        <label>商品詳細用画像（最大5枚）
+          <input type="file" id="formDetailImages" accept="image/*" multiple>
+        </label>
+        <p class="hint-text">複数選択できます。詳細ページのギャラリーに表示されます。</p>
+        <div id="detailImagesPreview" class="image-preview-grid"></div>
+      </div>
+
+      <label>タグ（カンマ区切り）
+        <input type="text" name="tags" id="formTags" placeholder="人気, ギフト">
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="featured" id="formFeatured">
+        おすすめに表示する
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancelDialogBtn" class="btn btn-outline">キャンセル</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./site-config.js"></script>
+  <script type="module" src="./shared.js"></script>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

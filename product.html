@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品詳細 | Chaso Craft Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="logo">
+        <span class="logo-icon" aria-hidden="true">🧵</span>
+        <span id="shopName" class="logo-text">Chaso Craft Studio</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="./index.html" class="nav-link">ホーム</a>
+        <a href="./index.html#products" class="nav-link">作品一覧</a>
+        <a href="./about.html" class="nav-link">について</a>
+        <a href="./cart.html" class="nav-link cart-link">
+          カート
+          <span id="cartBadge" class="cart-badge" hidden>0</span>
+        </a>
+        <a href="./admin.html" class="nav-link nav-admin">管理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container product-page">
+    <nav class="breadcrumb" aria-label="パンくず">
+      <a href="./index.html">ホーム</a>
+      <span aria-hidden="true">›</span>
+      <a href="./index.html#products">作品一覧</a>
+      <span aria-hidden="true">›</span>
+      <span id="breadcrumbName">作品詳細</span>
+    </nav>
+
+    <div id="productNotFound" class="empty-state" hidden>
+      <p>お探しの作品が見つかりませんでした。</p>
+      <a href="./index.html#products" class="btn btn-primary">作品一覧へ戻る</a>
+    </div>
+
+    <article id="productDetail" class="product-detail" hidden>
+      <div class="product-gallery" id="productGallery"></div>
+      <div class="product-info">
+        <div id="productTags" class="product-tags"></div>
+        <h1 id="productName" class="product-detail-name"></h1>
+        <p id="productCategory" class="product-category"></p>
+        <p id="productPrice" class="product-detail-price"></p>
+        <p id="productStock" class="stock-info"></p>
+        <p id="productDescription" class="product-description"></p>
+        <dl id="productDetails" class="product-specs"></dl>
+
+        <div class="add-to-cart-row">
+          <label class="qty-label">
+            数量
+            <input type="number" id="qtyInput" min="1" value="1" class="qty-input">
+          </label>
+          <button type="button" id="addToCartBtn" class="btn btn-primary btn-large">カートに入れる</button>
+        </div>
+        <p id="addMessage" class="message" role="status"></p>
+
+        <div class="product-notes">
+          <h2>ご購入について</h2>
+          <ul>
+            <li>送料：<span id="shippingNote"></span></li>
+            <li>お支払い：銀行振込、またはオンライン決済（クレジットカード等）</li>
+            <li>発送：ご入金確認後、3〜5営業日以内に発送</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <section id="relatedSection" class="related-section" hidden>
+      <h2 class="section-title">関連作品</h2>
+      <div class="product-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="footerYear"></span> <span id="footerCopyName">Chaso Craft Studio</span></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./site-config.js"></script>
+  <script type="module" src="./shared.js"></script>
+  <script type="module" src="./product.js"></script>
+</body>
+</html>

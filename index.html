@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chaso Craft Studio — ひとつひとつ心を込めた手芸品をお届けします">
+  <title>Chaso Craft Studio | ハンドメイド手芸品ショップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="logo">
+        <span class="logo-icon" aria-hidden="true">🧵</span>
+        <span id="shopName" class="logo-text">Chaso Craft Studio</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="./index.html" class="nav-link active">ホーム</a>
+        <a href="#products" class="nav-link">作品一覧</a>
+        <a href="./about.html" class="nav-link">について</a>
+        <a href="./cart.html" class="nav-link cart-link">
+          カート
+          <span id="cartBadge" class="cart-badge" hidden>0</span>
+        </a>
+        <a href="./admin.html" class="nav-link nav-admin">管理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-label" id="heroLabel">Handmade with Love</p>
+        <h1 class="hero-title" id="heroTitle">手ざわりのぬくもりを、<br>あなたの暮らしに。</h1>
+        <p class="hero-desc" id="heroTagline">ひとつひとつ、心を込めて手作りしました</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">作品を見る</a>
+          <a href="./about.html" class="btn btn-outline">工房について</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-circle hero-circle-1"></div>
+        <div class="hero-circle hero-circle-2"></div>
+        <div class="hero-showcase">
+          <span>🪡</span><span>🧶</span><span>✨</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section">
+      <div class="container">
+        <h2 class="section-title">カテゴリーから探す</h2>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">おすすめの作品</h2>
+          <p class="section-sub" id="featuredSubtitle">minne・Creemaで人気のジャンルを参考に、厳選した一点たち</p>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">すべての作品</h2>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-categories" id="filterCategories" role="tablist" aria-label="カテゴリーフィルター"></div>
+          <div class="filter-sort">
+            <label for="sortSelect">並び替え</label>
+            <select id="sortSelect">
+              <option value="new">新しい順</option>
+              <option value="price-asc">価格が安い順</option>
+              <option value="price-desc">価格が高い順</option>
+              <option value="name">名前順</option>
+            </select>
+          </div>
+        </div>
+        <p id="productCount" class="product-count"></p>
+        <div class="product-grid" id="productGrid"></div>
+        <p id="emptyMessage" class="empty-message" hidden>該当する作品がありません。</p>
+      </div>
+    </section>
+
+    <section class="trust-section">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">📦</span>
+          <h3 id="trust1Title">丁寧な梱包</h3>
+          <p id="trust1Text">作品を傷つけないよう、一つひとつ丁寧にお包みしてお届けします。</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">💌</span>
+          <h3 id="trust2Title">ギフト対応</h3>
+          <p id="trust2Text">メッセージカード・ラッピングのご希望にもお応えします（要備考欄記入）。</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🌿</span>
+          <h3 id="trust3Title">一点もの・少量生産</h3>
+          <p id="trust3Text">大量生産ではなく、手作りならではの温かみを大切にしています。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo" id="footerShopName">Chaso Craft Studio</p>
+        <p class="footer-tagline" id="footerTagline">ひとつひとつ、心を込めて手作りしました</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="./index.html">ホーム</a>
+        <a href="#products">作品一覧</a>
+        <a href="./about.html">について</a>
+        <a href="./cart.html">カート</a>
+        <a href="./admin.html">管理画面</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="footerYear"></span> <span id="footerCopyName">Chaso Craft Studio</span></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./site-config.js"></script>
+  <script type="module" src="./shared.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
